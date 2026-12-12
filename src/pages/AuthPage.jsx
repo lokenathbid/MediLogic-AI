@@ -15,7 +15,7 @@ import {
   Send
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { insforge } from '../lib/insforge';
+import { insforge, dbService } from '../lib/insforge';
 
 export default function AuthPage({ setActivePage }) {
   const { signIn, signUp, authError, setAuthError, setUser, refreshProfile } = useAuth();
@@ -111,8 +111,12 @@ export default function AuthPage({ setActivePage }) {
         } else {
           setFeedbackMessage('Email successfully verified! Welcome to MediLogic AI.');
           if (data?.user) {
+            if (data.accessToken && typeof window !== 'undefined') {
+              sessionStorage.setItem('insforge_access_token', data.accessToken);
+            }
             setUser(data.user);
-            await refreshProfile();
+            await dbService.claimLegacyAccount();
+            await refreshProfile(data.user.id);
             setActivePage('dashboard');
           } else {
             setMode('signin');

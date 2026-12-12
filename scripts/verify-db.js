@@ -1,7 +1,7 @@
 const cp = require('child_process');
 
 const apiKey = process.env.INSFORGE_API_KEY || process.env.API_KEY;
-const baseUrl = process.env.INSFORGE_BASE_URL || process.env.API_BASE_URL || 'https://3g2ha7rp.ap-southeast.insforge.app';
+const baseUrl = process.env.INSFORGE_BASE_URL || process.env.API_BASE_URL || 'https://75238ttn.ap-southeast.insforge.app';
 
 if (!apiKey) {
   console.error('Error: Please set the INSFORGE_API_KEY environment variable before running this script.');

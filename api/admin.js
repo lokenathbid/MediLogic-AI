@@ -33,7 +33,7 @@ export default async function handler(req, res) {
     const authHeader = req.headers.authorization || req.headers['authorization'];
 
     const apiKey = process.env.INSFORGE_API_KEY;
-    const baseUrl = process.env.VITE_INSFORGE_URL || process.env.INSFORGE_BASE_URL || 'https://3g2ha7rp.ap-southeast.insforge.app';
+    const baseUrl = process.env.VITE_INSFORGE_URL || process.env.INSFORGE_BASE_URL || 'https://75238ttn.ap-southeast.insforge.app';
 
     if (!apiKey) {
       res.status(500).json({

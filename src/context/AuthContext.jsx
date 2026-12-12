@@ -21,9 +21,15 @@ export const AuthProvider = ({ children }) => {
         }
         if (data?.user) {
           setUser(data.user);
+          if (data.user.emailVerified) {
+            await dbService.claimLegacyAccount();
+          }
           await loadUserProfile(data.user.id);
         } else if (data && !error && data.id) {
           setUser(data);
+          if (data.emailVerified) {
+            await dbService.claimLegacyAccount();
+          }
           await loadUserProfile(data.id);
         }
       } catch (err) {
@@ -71,6 +77,9 @@ export const AuthProvider = ({ children }) => {
       setUser(authenticatedUser);
       let userProfile = null;
       if (authenticatedUser?.id) {
+        if (authenticatedUser.emailVerified) {
+          await dbService.claimLegacyAccount();
+        }
         userProfile = await loadUserProfile(authenticatedUser.id);
       }
       return { 
@@ -175,7 +184,14 @@ export const AuthProvider = ({ children }) => {
         signUp,
         signOut,
         updateProfile,
-        refreshProfile: () => user?.id && loadUserProfile(user.id)
+        refreshProfile: async (overrideUserId) => {
+          const targetId = overrideUserId || user?.id;
+          if (!targetId) return null;
+          if (overrideUserId || user?.emailVerified) {
+            await dbService.claimLegacyAccount();
+          }
+          return loadUserProfile(targetId);
+        }
       }}
     >
       {children}

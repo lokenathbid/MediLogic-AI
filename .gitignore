@@ -44,8 +44,24 @@ ehthumbs.db
 Thumbs.db
 desktop.ini
 
-# Temporary files
+# Temporary & sensitive migration data files
 *.tmp
 *.temp
 .temp/
 scratch/
+migrations/*_restore-legacy-data.sql
+
+# InsForge & AI agent skills
+.insforge
+.agent
+.agents
+.augment
+.claude
+.cline
+.github/copilot*
+.kilocode
+.qoder
+.qwen
+.roo
+.trae
+.windsurf

@@ -24,7 +24,7 @@ export async function verifyAdminAuth(authHeader, config) {
     throw err;
   }
 
-  const baseUrl = config.baseUrl || 'https://3g2ha7rp.ap-southeast.insforge.app';
+  const baseUrl = config.baseUrl || 'https://75238ttn.ap-southeast.insforge.app';
   const apiKey = config.apiKey;
 
   if (!apiKey) {
@@ -168,7 +168,7 @@ export async function handleAdminRequest(action, payload = {}, authHeader, confi
 
       if (search && search.trim()) {
         const query = search.trim().toLowerCase();
-        userList = userList.filter(u => 
+        userList = userList.filter(u =>
           (u.email && u.email.toLowerCase().includes(query)) ||
           (u.name && u.name.toLowerCase().includes(query)) ||
           (u.id && u.id.toLowerCase().includes(query))
@@ -232,7 +232,7 @@ export async function handleAdminRequest(action, payload = {}, authHeader, confi
 
       if (search && search.trim()) {
         const q = search.trim().toLowerCase();
-        reportList = reportList.filter(r => 
+        reportList = reportList.filter(r =>
           (r.patient_name && r.patient_name.toLowerCase().includes(q)) ||
           (r.id && r.id.toLowerCase().includes(q)) ||
           (r.user_id && r.user_id.toLowerCase().includes(q)) ||
@@ -263,7 +263,7 @@ export async function handleAdminRequest(action, payload = {}, authHeader, confi
 
       if (search && search.trim()) {
         const q = search.trim().toLowerCase();
-        conditions = conditions.filter(c => 
+        conditions = conditions.filter(c =>
           (c.name && c.name.toLowerCase().includes(q)) ||
           (c.id && c.id.toLowerCase().includes(q)) ||
           (c.description && c.description.toLowerCase().includes(q)) ||

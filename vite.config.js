@@ -81,7 +81,7 @@ function adminApiPlugin() {
 
             const env = loadEnv('development', process.cwd(), '');
             const apiKey = env.INSFORGE_API_KEY || process.env.INSFORGE_API_KEY;
-            const baseUrl = env.VITE_INSFORGE_URL || process.env.VITE_INSFORGE_URL || 'https://3g2ha7rp.ap-southeast.insforge.app';
+            const baseUrl = env.VITE_INSFORGE_URL || process.env.VITE_INSFORGE_URL || 'https://75238ttn.ap-southeast.insforge.app';
 
             if (!apiKey) {
               res.statusCode = 500;

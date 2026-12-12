@@ -2,8 +2,8 @@ import { createClient } from '@insforge/sdk';
 
 // InsForge backend connection configuration
 export const INSFORGE_CONFIG = {
-  baseUrl: 'https://3g2ha7rp.ap-southeast.insforge.app',
-  anonKey: 'anon_ed8a67cb2f0bebd29e25e6e504b7ba14e2324443ea3fff90523b673fb68e2dde'
+  baseUrl: import.meta.env.VITE_INSFORGE_URL || 'https://75238ttn.ap-southeast.insforge.app',
+  anonKey: import.meta.env.VITE_INSFORGE_ANON_KEY || 'anon_e2dc6230626c937c1ee19652c5eed1c9f9c44688f8d8b7e727a93fc95d49c239'
 };
 
 // Initialize InsForge SDK client
@@ -19,7 +19,7 @@ export const dbService = {
    */
   async saveReport(reportData) {
     try {
-      const { data, error } = await insforge.database
+      const query = insforge.database
         .from('diagnostic_reports')
         .insert([{
           user_id: reportData.userId || null,
@@ -35,8 +35,10 @@ export const dbService = {
           recommendations: reportData.recommendations || [],
           triage_level: reportData.triageLevel || 'routine',
           created_at: new Date().toISOString()
-        }])
-        .select();
+        }]);
+
+      // Only request RETURNING * when authenticated so guest inserts don't hit SELECT RLS
+      const { data, error } = reportData.userId ? await query.select() : await query;
 
       if (error) throw error;
       return { data: data?.[0] || null, error: null };
@@ -152,6 +154,20 @@ export const dbService = {
       return { data: result.data?.[0] || null, error: null };
     } catch (err) {
       console.error('Error saving user profile to InsForge:', err);
+      return { data: null, error: err };
+    }
+  },
+
+  /**
+   * Claim legacy profile and diagnostic reports after verified email ownership
+   */
+  async claimLegacyAccount() {
+    try {
+      const { data, error } = await insforge.database.rpc('claim_legacy_account');
+      if (error) return { data: null, error };
+      return { data, error: null };
+    } catch (err) {
+      console.error('Error claiming legacy account:', err);
       return { data: null, error: err };
     }
   }
