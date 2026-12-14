@@ -1,9 +1,4 @@
-#contributers-
-1.Supriyo Mondal
-2.Rajib Gorai
-3.Rocky Chowdhury
-4.
-5.
+
 # 🩺 MediLogic AI — Clinical Diagnosis Expert System
 
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?style=flat&logo=react&logoColor=black)](https://reactjs.org/)
@@ -239,6 +234,16 @@ MediLogic-AI/
 ```
 
 ---
+
+# 👥Contributers- 
+</br>
+TL : Lokenath Bid
+</br>
+1.Supriyo Mondal,
+2.Rajib Gorai,
+3.Rocky Chowdhury,
+4.Ritabrata Dawn,
+5.Priyanshu Kumar
 
 ## ⚖️ Clinical & Educational Disclaimer
 
